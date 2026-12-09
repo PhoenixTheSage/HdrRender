@@ -160,7 +160,8 @@ public class Config : INotifyPropertyChanged
                    "\nLive: " + Plugin.IsLive +
                    "  Enabled: " + Current.Enabled +
                    "  Display HDR: " + Plugin.DisplayHdrSupported +
-                   "  ForceEnable: " + Current.ForceEnable;
+                   "  ForceEnable: " + Current.ForceEnable +
+                   "\n" + ExposureLine();
         MyGuiSandbox.AddScreen(MyGuiSandbox.CreateMessageBox(
             MyMessageBoxStyleEnum.Info,
             buttonType: MyMessageBoxButtonsType.OK,
@@ -169,6 +170,31 @@ public class Config : INotifyPropertyChanged
             size: new Vector2(0.7f, 0.65f),
             moveTextUp: false
         ));
+    }
+
+    // Keen auto-exposure through Anomaly's portable RenderClock.Exposure, read the same way on DX11 and Vulkan, so the two
+    // renderers can be compared at one spot. DX11 arms its delayed readback on the first read, so that read can be empty.
+    static string ExposureLine()
+    {
+        foreach (var assembly in AppDomain.CurrentDomain.GetAssemblies())
+        {
+            System.Reflection.PropertyInfo property;
+            try
+            {
+                property = assembly.GetType("ClientPlugin.Shaders.RenderClock", false)?.GetProperty("Exposure",
+                    System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static);
+            }
+            catch
+            {
+                continue;
+            }
+            if (property == null)
+                continue;
+            if (property.GetValue(null) is not float[] { Length: >= 2 } v)
+                return "Auto exposure: reading... press Show Status again";
+            return $"Auto exposure: adapted {v[1]:+0.00;-0.00} EV (scene x{Math.Pow(2, v[1]):0.000}), desired {v[0]:+0.00;-0.00} EV";
+        }
+        return "Auto exposure: needs Anomaly 1.16 or newer";
     }
 
     #region Property change notification boilerplate
