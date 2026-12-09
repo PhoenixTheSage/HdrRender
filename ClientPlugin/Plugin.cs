@@ -90,6 +90,7 @@ public class Plugin : IPlugin
 
     public void Dispose()
     {
+        AnomalyConsumerDemand.Release();
         ConfigStorage.FlushPending(true);
         if (AnomalyRenderer.AllowGuestWork)
         {
@@ -103,6 +104,7 @@ public class Plugin : IPlugin
 
     public void Update()
     {
+        AnomalyConsumerDemand.Update(false);
         PluginStatusPage.TryInstall("HDR", Config.ShowStatus);
         AnomalyTerminalHook.TryInstall();
         AnomalyTerminalHook.RefreshWarning();

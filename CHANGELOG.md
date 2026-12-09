@@ -1,5 +1,10 @@
 # HdrRender changelog
 
+## 1.5.0 — 2026-12-09
+
+- Show Keen auto-exposure in the HDR status on DX11 and Vulkan.
+- Declare Anomaly owned-product demand (velocity, depth, Hi-Z, history, reactive mask) while enabled and release it on disposal, so Anomaly can skip producers nobody needs; older Anomaly hosts keep their existing behavior.
+
 ## 1.4.1 — 2026-11-01
 
 - Keep the HDR toggle usable on Vulkan and show Windows HDR guidance in Pulsar and Rich HUD instead of hiding or reverting the control.
