@@ -8,8 +8,6 @@ using JetBrains.Annotations;
 using Sandbox.Graphics.GUI;
 using VRage.Plugins;
 
-[assembly: System.Runtime.CompilerServices.InternalsVisibleTo("HdrOutput.Dx11")]
-
 #if !DEV_BUILD
 [assembly: AssemblyVersion("1.4.1.0")]
 [assembly: AssemblyFileVersion("1.4.1.0")]
@@ -99,7 +97,6 @@ public class Plugin : IPlugin
         }
         if (AnomalyRenderer.AllowDx11Device)
             Dx11Bridge.Call("OnDispose");
-        SatelliteAssembly.Reset();
     }
 
     public void Update()
