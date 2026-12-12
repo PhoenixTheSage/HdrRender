@@ -1,5 +1,11 @@
 # HdrRender changelog
 
+## 1.5.1 — 2026-12-12
+
+- Build the DX11 code into the plugin assembly instead of a separate `*.Dx11.dll`. Pulsar compiles one assembly per hub entry, so PluginHub installs never received the satellite; DX11 hub users now get the full DX11 path. The DX11 code is reached only by reflection after Anomaly commits DX11, so Vulkan sessions never load SharpDX or `VRage.Render11`.
+- Declare `[assembly: SEVulkan.DualRenderer]` so SE-Vulkan accepts the plugin's DX11 references. Deploy removes a satellite left by an older build.
+- Align the source (PluginHub) and MSBuild assembly versions with the release version.
+
 ## 1.5.0 — 2026-12-09
 
 - Show Keen auto-exposure in the HDR status on DX11 and Vulkan.

@@ -9,8 +9,8 @@ using Sandbox.Graphics.GUI;
 using VRage.Plugins;
 
 #if !DEV_BUILD
-[assembly: AssemblyVersion("1.4.1.0")]
-[assembly: AssemblyFileVersion("1.4.1.0")]
+[assembly: AssemblyVersion("1.5.1.0")]
+[assembly: AssemblyFileVersion("1.5.1.0")]
 #endif
 
 namespace ClientPlugin;
